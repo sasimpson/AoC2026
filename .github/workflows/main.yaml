@@ -5,11 +5,16 @@ on:
 
   workflow_dispatch:                             # allow to manually start the workflow
 
+  pull_request:                                  # run after a PR is merged into main
+    types: [closed]
+    branches: [main]
+
   # push:                                          # (disabled) run on push, be careful with this setting
   # as the workflow should only be triggered at a rate lower than
   # 4 times a hour to keep traffic on aoc site low
 jobs:
   update:
+    if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
     permissions:
@@ -17,6 +22,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7                # clones your repo
+        with:
+          ref: main                              # PR events default to a detached merge ref; commit back to main instead
 
       - uses: joblo2213/aoc-badges-action@v3
         with:
