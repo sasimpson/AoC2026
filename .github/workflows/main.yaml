@@ -41,3 +41,4 @@ jobs:
         with:
           commit_message: Update badges
           file_pattern: README.md
+          branch: main                                    # PR events default to the PR head branch; always push to main
