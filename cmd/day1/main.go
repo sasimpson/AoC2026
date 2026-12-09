@@ -19,27 +19,38 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	result1a := day1a(ids)
-	fmt.Println("result day 1 part 1", result1a)
+
+	fmt.Println("result day 1 part 1", topThreeProduct(ids, false))
+	fmt.Println("result day 1 part 1", topThreeProduct(ids, true))
 }
 
-func day1a(input []int) (result int) {
+func topThreeProduct(input []int, reverse bool) (result int) {
 	counter := make(map[int]int)
+	descSort := func(b, a int) int {
+		return cmp.Compare(counter[a], counter[b])
+	}
+	ascSort := func(a, b int) int {
+		return cmp.Compare(counter[a], counter[b])
+	}
+
 	for _, id := range input {
 		counter[id]++
 	}
 
 	keys := slices.Collect(maps.Keys(counter))
-	slices.SortFunc(keys, func(b, a int) int {
-		return cmp.Compare(counter[a], counter[b])
-	})
+	if reverse {
+		slices.SortFunc(keys, ascSort)
+	} else {
+		slices.SortFunc(keys, descSort)
+	}
 
-	product := 1
+	result = 1
 	for i := 0; i <= 2; i++ {
-		product *= keys[i]
+		result *= keys[i]
 		fmt.Println(keys[i], counter[keys[i]])
 	}
-	return product
+
+	return
 }
 
 func readFileInput(file string) ([]int, error) {
